@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Formulaire de commande – Nengone &amp; Drehu Services. Passez votre commande de courses en ligne." />
+  <title>Passer une commande – Nengone &amp; Drehu Services</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-main">🌺 Nengone &amp; Drehu</span>
+      <span class="logo-sub">Courses &amp; Livraison – Îles NC</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-menu" id="navMenu">
+      <a href="index.html">Accueil</a>
+      <a href="nengone.html">Nengone (Maré)</a>
+      <a href="drehu.html">Drehu (Lifou)</a>
+      <a href="tarifs.html">Tarifs &amp; Calcul</a>
+      <a href="contact.html">FAQ &amp; Contact</a>
+      <a href="commande.html" class="btn-order">Commander</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="page-hero ng" style="padding-bottom:2.5rem;">
+  <div class="hero-badge" style="background:var(--ng-gold);">🛒 Commande en ligne</div>
+  <h1>Passer une commande</h1>
+  <p>Remplissez le formulaire ci-dessous. Votre commande sera envoyée directement sur WhatsApp pour un traitement rapide.</p>
+</header>
+
+<!-- FORMULAIRE -->
+<section class="section">
+  <div class="container">
+
+    <div class="notice-box warning" style="max-width:680px; margin:0 auto 1.5rem;">
+      <strong>💳 Paiement obligatoire à la commande</strong>
+      Après réception de votre formulaire, nous vous enverrons un récapitulatif et le montant total à régler. Aucun achat n'est effectué avant paiement.
+    </div>
+
+    <form class="order-form" id="orderForm" novalidate>
+      <h3>📋 Détails de votre commande</h3>
+
+      <!-- CHOIX DE L'ÎLE -->
+      <div class="form-group">
+        <label>Île de destination *</label>
+        <div class="isle-selector">
+          <label class="isle-option selected" data-isle="mare">
+            <input type="radio" name="ile" value="mare" required checked />
+            <span class="isle-icon">🌿</span>
+            <span class="isle-name">Maré</span>
+            <span class="isle-brand">Nengone Services</span>
+          </label>
+          <label class="isle-option" data-isle="lifou">
+            <input type="radio" name="ile" value="lifou" />
+            <span class="isle-icon">🌊</span>
+            <span class="isle-name">Lifou</span>
+            <span class="isle-brand">Drehu Services</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- NOTICE MARÉ -->
+      <div class="notice-box info" id="noticeMaré" style="display:block;">
+        <strong>🏠 Livraison à domicile – Maré</strong>
+        La livraison à domicile est disponible pour Maré. Précisez votre adresse dans le formulaire.
+      </div>
+
+      <!-- NOTICE LIFOU -->
+      <div class="notice-box warning" id="noticeLifou" style="display:none;">
+        <strong>⚓ Retrait au bateau uniquement – Lifou</strong>
+        Pour Lifou, il n'y a pas de livraison à domicile. Vous retirerez votre colis au débarquement du bateau.
+      </div>
+
+      <!-- INFORMATIONS PERSONNELLES -->
+      <div class="form-group">
+        <label for="nom">Nom complet *</label>
+        <input type="text" id="nom" name="nom" placeholder="Votre nom et prénom" required autocomplete="name" />
+      </div>
+
+      <div class="form-group">
+        <label for="telephone">Numéro de téléphone *</label>
+        <input type="tel" id="telephone" name="telephone" placeholder="Ex : 98 12 34" required autocomplete="tel" />
+        <p class="form-hint">Nous vous contacterons sur ce numéro pour la confirmation et le paiement.</p>
+      </div>
+
+      <div class="form-group" id="adresseGroup">
+        <label for="adresse">Adresse de livraison (Maré uniquement)</label>
+        <input type="text" id="adresse" name="adresse" placeholder="Votre adresse à Maré" autocomplete="street-address" />
+        <p class="form-hint">Indiquez votre adresse précise pour la livraison à domicile.</p>
+      </div>
+
+      <!-- LISTE DE COURSES -->
+      <div class="form-group">
+        <label for="listeCourses">Liste de courses *</label>
+        <textarea
+          id="listeCourses"
+          name="listeCourses"
+          placeholder="Exemples :&#10;- Lait entier UHT 1L × 6&#10;- Sucre en poudre 1kg × 2&#10;- Riz basmati 5kg × 1&#10;- Savon Dove × 4&#10;&#10;Soyez précis : marque, quantité, taille."
+          required
+          style="min-height:180px;"
+        ></textarea>
+        <p class="form-hint">Plus votre liste est précise (marque, taille, quantité), mieux nous pouvons vous servir.</p>
+      </div>
+
+      <!-- MONTANT ESTIMÉ -->
+      <div class="form-group">
+        <label for="montantEstime">Montant estimé de vos courses (F CFP)</label>
+        <input type="number" id="montantEstime" name="montantEstime" placeholder="Ex : 15000" min="0" inputmode="numeric" />
+        <p class="form-hint">
+          Optionnel mais utile. <a href="tarifs.html" style="color:var(--ng-gold-dark);">Utilisez notre calculateur</a> pour estimer le total.
+        </p>
+      </div>
+
+      <!-- COMMENTAIRES -->
+      <div class="form-group">
+        <label for="commentaires">Commentaires ou instructions particulières</label>
+        <textarea id="commentaires" name="commentaires" placeholder="Ex : pas de produits périmés, préférez la marque X si Y n'est pas disponible, etc." style="min-height:80px;"></textarea>
+      </div>
+
+      <div class="notice-box info">
+        <strong>📱 Envoi via WhatsApp</strong>
+        En cliquant sur "Envoyer ma commande", votre commande sera transmise via WhatsApp. Assurez-vous que WhatsApp est installé sur votre appareil.
+      </div>
+
+      <button type="submit" class="btn btn-gold btn-lg btn-block" style="margin-top:0.5rem;">
+        💬 Envoyer ma commande sur WhatsApp
+      </button>
+
+      <p style="text-align:center; font-size:0.8rem; color:var(--gray-500); margin-top:0.75rem;">
+        Vous pouvez aussi nous contacter directement sur WhatsApp au <strong>+687 00 00 00</strong>
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- RAPPEL PROCESSUS -->
+<section class="section section-alt">
+  <div class="container" style="max-width:700px; text-align:center;">
+    <h2 class="section-title">Après votre commande</h2>
+    <div class="divider divider-gold"></div>
+    <div class="steps-grid" style="grid-template-columns:1fr 1fr; gap:1rem;">
+      <div class="step-card">
+        <div class="step-num step-num-gold">1</div>
+        <h4>Confirmation</h4>
+        <p>Nous accusons réception et vous envoyons un devis détaillé.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num step-num-gold">2</div>
+        <h4>Paiement</h4>
+        <p>Vous réglez le montant estimé par le moyen convenu.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num step-num-gold">3</div>
+        <h4>Traitement</h4>
+        <p>Nous faisons vos courses et préparons votre colis.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num step-num-gold">4</div>
+        <h4>Expédition</h4>
+        <p>Nous vous communiquons le numéro de fret et la date d'expédition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">🌺 Nengone &amp; Drehu Services</div>
+    <div class="footer-tagline">Courses &amp; Livraison – Nouméa → Îles de Nouvelle-Calédonie</div>
+    <nav class="footer-links">
+      <a href="index.html">Accueil</a>
+      <a href="nengone.html">Nengone Services</a>
+      <a href="drehu.html">Drehu Services</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="commande.html">Commander</a>
+      <a href="contact.html">Contact &amp; FAQ</a>
+    </nav>
+    <p class="footer-copy">© 2025 Nengone &amp; Drehu Services – Tous droits réservés<br>Paiement exigé à la commande · Service indépendant</p>
+  </div>
+</footer>
+
+<div class="wa-float">
+  <span class="wa-tooltip">Contactez-nous sur WhatsApp</span>
+  <a href="https://wa.me/687000000" target="_blank" rel="noopener" class="wa-bubble" aria-label="WhatsApp">💬</a>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+  // Pré-sélection de l'île depuis l'URL (?ile=mare ou ?ile=lifou)
+  (function () {
+    const params = new URLSearchParams(location.search);
+    const ile = params.get('ile');
+    if (ile === 'lifou') {
+      document.querySelector('.isle-option[data-isle="mare"]').classList.remove('selected');
+      const lifouOpt = document.querySelector('.isle-option[data-isle="lifou"]');
+      lifouOpt.classList.add('selected');
+      lifouOpt.querySelector('input[type="radio"]').checked = true;
+      document.getElementById('noticeMaré').style.display = 'none';
+      document.getElementById('noticeLifou').style.display = 'block';
+    }
+  })();
+</script>
+</body>
+</html>

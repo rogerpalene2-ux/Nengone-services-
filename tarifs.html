@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tarifs Nengone &amp; Drehu Services – Calculez votre estimation de commande en quelques secondes." />
+  <title>Tarifs &amp; Calculateur – Nengone &amp; Drehu Services</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-main">🌺 Nengone &amp; Drehu</span>
+      <span class="logo-sub">Courses &amp; Livraison – Îles NC</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-menu" id="navMenu">
+      <a href="index.html">Accueil</a>
+      <a href="nengone.html">Nengone (Maré)</a>
+      <a href="drehu.html">Drehu (Lifou)</a>
+      <a href="tarifs.html">Tarifs &amp; Calcul</a>
+      <a href="contact.html">FAQ &amp; Contact</a>
+      <a href="commande.html" class="btn-order">Commander</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="page-hero ng" style="padding-bottom:3rem;">
+  <div class="hero-badge" style="background:var(--ng-gold);">💰 Tarifs transparents</div>
+  <h1>Tarifs &amp; Calculateur</h1>
+  <p>Estimez le coût total de votre commande en quelques secondes. Sans surprise, sans frais cachés.</p>
+</header>
+
+<!-- FORFAITS -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Forfaits de service</h2>
+    <div class="divider divider-gold"></div>
+    <p class="section-sub">Le forfait dépend du montant total de vos courses. Il couvre la prise en charge, l'emballage et le dépôt au fret.</p>
+
+    <div class="pricing-grid" style="max-width:800px; margin:0 auto 2rem;">
+      <div class="pricing-card">
+        <div class="pricing-label">🛍 Petit panier</div>
+        <div class="pricing-amount">3 000 F</div>
+        <div class="pricing-sub">Forfait de service</div>
+        <div class="pricing-range">Courses inférieures à 10 000 F</div>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Le plus courant</div>
+        <div class="pricing-label">🛒 Panier moyen</div>
+        <div class="pricing-amount">5 000 F</div>
+        <div class="pricing-sub">Forfait de service</div>
+        <div class="pricing-range">Courses de 10 000 à 20 000 F</div>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-label">🧺 Grand panier</div>
+        <div class="pricing-amount">7 000 F</div>
+        <div class="pricing-sub">Forfait de service</div>
+        <div class="pricing-range">Courses supérieures à 20 000 F</div>
+      </div>
+    </div>
+
+    <!-- Tableau commissions -->
+    <div style="max-width:640px; margin:0 auto;">
+      <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.75rem; text-align:center;">Commissions appliquées</h3>
+      <table class="rates-table">
+        <thead>
+          <tr>
+            <th>Prestation</th>
+            <th>Taux</th>
+            <th>Calcul</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Commission courses</td>
+            <td><strong>15 %</strong></td>
+            <td>15% × montant des courses</td>
+          </tr>
+          <tr>
+            <td>Commission fret</td>
+            <td><strong>15 %</strong></td>
+            <td>15% × montant du fret maritime</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8rem; color:var(--gray-500); margin-top:0.75rem; text-align:center;">
+        Le montant du fret maritime est facturé par CMI ou Betico et peut varier selon le poids et le volume du colis.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATEUR -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Calculateur d'estimation</h2>
+    <div class="divider divider-gold"></div>
+    <p class="section-sub">Entrez le montant de vos courses pour obtenir une estimation immédiate.</p>
+
+    <form class="calc-box" id="calcForm" novalidate>
+      <h3>🧮 Estimation de ma commande</h3>
+
+      <div class="form-group">
+        <label for="montantCourses">Montant total de vos courses (F CFP)</label>
+        <input
+          type="number"
+          id="montantCourses"
+          name="montantCourses"
+          placeholder="Ex : 15000"
+          min="0"
+          inputmode="numeric"
+          autocomplete="off"
+        />
+        <p class="form-hint">Entrez le montant estimé de votre liste de courses en francs CFP.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="montantFret">Montant estimé du fret maritime (F CFP) <span style="font-weight:400; color:var(--gray-500);">– optionnel</span></label>
+        <input
+          type="number"
+          id="montantFret"
+          name="montantFret"
+          placeholder="Ex : 3000 (laissez vide si inconnu)"
+          min="0"
+          inputmode="numeric"
+          autocomplete="off"
+        />
+        <p class="form-hint">Le fret dépend du poids et du volume. Si vous ne savez pas, laissez ce champ vide — l'estimation sera faite sans la commission fret.</p>
+      </div>
+
+      <!-- RÉSULTAT -->
+      <div class="calc-result" id="calcResult">
+        <div class="calc-line">
+          <span>Montant des courses</span>
+          <strong id="rMontant">–</strong>
+        </div>
+        <div class="calc-line">
+          <span>Forfait de service</span>
+          <strong id="rForfait">–</strong>
+        </div>
+        <div class="calc-line">
+          <span>Commission courses (15%)</span>
+          <strong id="rCommCourses">–</strong>
+        </div>
+        <div class="calc-line" id="fretLine" style="display:none;">
+          <span>Fret maritime</span>
+          <strong id="rFret">–</strong>
+        </div>
+        <div class="calc-line" id="commFretLine" style="display:none;">
+          <span>Commission fret (15%)</span>
+          <strong id="rCommFret">–</strong>
+        </div>
+        <div class="calc-total">
+          <span>TOTAL ESTIMÉ</span>
+          <span id="rTotal">–</span>
+        </div>
+        <p class="calc-note">
+          ⚠️ Cette estimation est indicative. Le montant final peut varier légèrement selon les prix réels en magasin et le coût exact du fret. Paiement exigé à la commande.
+        </p>
+      </div>
+
+      <div style="text-align:center; margin-top:1.5rem;">
+        <a href="commande.html" class="btn btn-gold btn-lg">Passer ma commande →</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- EXEMPLE DE CALCUL -->
+<section class="section">
+  <div class="container" style="max-width:700px;">
+    <h2 class="section-title">Exemple de calcul</h2>
+    <div class="divider divider-gold"></div>
+
+    <div style="background:var(--ng-cream); border-radius:var(--radius); padding:1.75rem; margin-bottom:1.5rem;">
+      <h4 style="color:var(--ng-gold-dark); margin-bottom:1rem;">Exemple : Commande de 15 000 F de courses + 2 500 F de fret</h4>
+      <div class="calc-line"><span>Montant des courses</span><strong>15 000 F</strong></div>
+      <div class="calc-line"><span>Forfait de service (panier moyen)</span><strong>5 000 F</strong></div>
+      <div class="calc-line"><span>Commission courses (15% × 15 000 F)</span><strong>2 250 F</strong></div>
+      <div class="calc-line"><span>Fret maritime</span><strong>2 500 F</strong></div>
+      <div class="calc-line"><span>Commission fret (15% × 2 500 F)</span><strong>375 F</strong></div>
+      <div class="calc-total"><span>TOTAL À PAYER</span><span>25 125 F</span></div>
+    </div>
+
+    <div class="notice-box warning">
+      <strong>💳 Rappel : paiement à la commande</strong>
+      Le montant total estimé est à régler avant que nous procédions aux achats. Un ajustement minimal peut être effectué si le montant réel des courses diffère légèrement de l'estimation.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">🌺 Nengone &amp; Drehu Services</div>
+    <div class="footer-tagline">Courses &amp; Livraison – Nouméa → Îles de Nouvelle-Calédonie</div>
+    <nav class="footer-links">
+      <a href="index.html">Accueil</a>
+      <a href="nengone.html">Nengone Services</a>
+      <a href="drehu.html">Drehu Services</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="commande.html">Commander</a>
+      <a href="contact.html">Contact &amp; FAQ</a>
+    </nav>
+    <p class="footer-copy">© 2025 Nengone &amp; Drehu Services – Tous droits réservés<br>Paiement exigé à la commande · Service indépendant</p>
+  </div>
+</footer>
+
+<div class="wa-float">
+  <span class="wa-tooltip">Contactez-nous sur WhatsApp</span>
+  <a href="https://wa.me/687000000" target="_blank" rel="noopener" class="wa-bubble" aria-label="WhatsApp">💬</a>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
